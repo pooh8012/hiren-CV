@@ -10,9 +10,10 @@ import { useResponsive } from "../../hooks/useResonsive";
 const navItems = [
   { name: "Home", href: "hero" },
   { name: "About", href: "about" },
-  { name: "Family", href: "family" },
+
   { name: "Experience", href: "experience" },
-  { name: "Partner Preferences", href: "preferences" },
+  { name: "Family", href: "family" },
+  // { name: "Partner Preferences", href: "preferences" },
   { name: "Contact", href: "contact" },
 ];
 

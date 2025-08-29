@@ -1,380 +1,3 @@
-// "use client";
-
-// import { useState } from "react";
-// import {
-//   Phone,
-//   Mail,
-//   MapPin,
-//   Clock,
-//   Send,
-//   MessageCircle,
-//   Heart,
-//   Download,
-// } from "lucide-react";
-// import { Section, SectionHeader } from "../ui/Section";
-// import { Card, CardContent, CardHeader, CardTitle } from "../ui/Card";
-// import { Button } from "../ui/Button";
-// import { Badge } from "../ui/Badge";
-// import { personalData } from "../../data/personalData";
-
-// export const ContactSection = () => {
-//   const [formData, setFormData] = useState({
-//     name: "",
-//     email: "",
-//     phone: "",
-//     message: "",
-//     purpose: "marriage",
-//   });
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     // In a real implementation, this would send the data to a backend
-//     const subject = `Marriage Proposal Interest - ${formData.name}`;
-//     const body = `
-// Name: ${formData.name}
-// Email: ${formData.email}
-// Phone: ${formData.phone}
-// Purpose: ${formData.purpose}
-
-// Message:
-// ${formData.message}
-//     `;
-//     window.open(
-//       `mailto:${personalData.email}?subject=${encodeURIComponent(
-//         subject
-//       )}&body=${encodeURIComponent(body)}`
-//     );
-//   };
-
-//   const handleInputChange = (e) => {
-//     setFormData({
-//       ...formData,
-//       [e.target.name]: e.target.value,
-//     });
-//   };
-
-//   const handleDownloadBiodata = () => {
-//     // This would trigger PDF download in a real implementation
-//     window.print();
-//   };
-
-//   return (
-//     <Section id="contact" background="white" padding="lg">
-//       <SectionHeader
-//         subtitle="Get In Touch"
-//         title="Contact Information"
-//         description="Feel free to reach out for marriage proposals or professional opportunities"
-//       />
-
-//       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-//         {/* Contact Information */}
-//         <div className="space-y-6">
-//           {/* Phone Numbers */}
-//           <Card padding="lg" hover>
-//             <CardHeader>
-//               <CardTitle className="flex items-center">
-//                 <Phone className="w-5 h-5 mr-2 text-primary-600" />
-//                 Phone Numbers
-//               </CardTitle>
-//             </CardHeader>
-//             <CardContent>
-//               <div className="space-y-4">
-//                 {personalData.contacts.map((contact, index) => (
-//                   <div
-//                     key={index}
-//                     className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-//                   >
-//                     <div>
-//                       <p className="font-medium text-gray-800">
-//                         {contact.number}
-//                       </p>
-//                       <Badge variant="secondary" size="sm">
-//                         {contact.type}
-//                       </Badge>
-//                     </div>
-//                     <Button
-//                       variant="outline"
-//                       size="sm"
-//                       onClick={() => window.open(`tel:${contact.number}`)}
-//                     >
-//                       Call
-//                     </Button>
-//                   </div>
-//                 ))}
-//               </div>
-//             </CardContent>
-//           </Card>
-
-//           {/* Email & Location */}
-//           <Card padding="lg" hover>
-//             <CardHeader>
-//               <CardTitle className="flex items-center">
-//                 <Mail className="w-5 h-5 mr-2 text-primary-600" />
-//                 Email & Location
-//               </CardTitle>
-//             </CardHeader>
-//             <CardContent>
-//               <div className="space-y-4">
-//                 <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-//                   <div className="flex items-center space-x-3">
-//                     <Mail className="w-4 h-4 text-primary-600" />
-//                     <span className="text-gray-800">{personalData.email}</span>
-//                   </div>
-//                   <Button
-//                     variant="outline"
-//                     size="sm"
-//                     onClick={() => window.open(`mailto:${personalData.email}`)}
-//                   >
-//                     Email
-//                   </Button>
-//                 </div>
-
-//                 <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-//                   <div className="flex items-center space-x-3">
-//                     <MapPin className="w-4 h-4 text-primary-600" />
-//                     <span className="text-gray-800">
-//                       {personalData.currentLocation}
-//                     </span>
-//                   </div>
-//                   <Badge variant="primary">Current</Badge>
-//                 </div>
-
-//                 <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-//                   <div className="flex items-center space-x-3">
-//                     <MapPin className="w-4 h-4 text-accent-600" />
-//                     <span className="text-gray-800">
-//                       {personalData.nativePlace}
-//                     </span>
-//                   </div>
-//                   <Badge variant="accent">Native</Badge>
-//                 </div>
-//               </div>
-//             </CardContent>
-//           </Card>
-
-//           {/* Availability */}
-//           <Card padding="lg" hover>
-//             <CardHeader>
-//               <CardTitle className="flex items-center">
-//                 <Clock className="w-5 h-5 mr-2 text-primary-600" />
-//                 Best Time to Contact
-//               </CardTitle>
-//             </CardHeader>
-//             <CardContent>
-//               <div className="space-y-3">
-//                 <div className="flex items-center justify-between">
-//                   <span className="text-gray-700">Weekdays</span>
-//                   <Badge variant="primary">6:00 PM - 10:00 PM</Badge>
-//                 </div>
-//                 <div className="flex items-center justify-between">
-//                   <span className="text-gray-700">Weekends</span>
-//                   <Badge variant="secondary">10:00 AM - 8:00 PM</Badge>
-//                 </div>
-//               </div>
-//             </CardContent>
-//           </Card>
-
-//           {/* Quick Actions */}
-//           <Card padding="lg" hover>
-//             <CardHeader>
-//               <CardTitle>Quick Actions</CardTitle>
-//             </CardHeader>
-//             <CardContent>
-//               <div className="space-y-3">
-//                 <Button
-//                   className="w-full justify-center"
-//                   onClick={() =>
-//                     window.open(`tel:${personalData.contacts[0].number}`)
-//                   }
-//                 >
-//                   <Phone className="w-4 h-4 mr-2" />
-//                   Call Now
-//                 </Button>
-//                 <Button
-//                   variant="outline"
-//                   className="w-full justify-center"
-//                   onClick={() => window.open(`mailto:${personalData.email}`)}
-//                 >
-//                   <Mail className="w-4 h-4 mr-2" />
-//                   Send Email
-//                 </Button>
-//                 <Button
-//                   variant="accent"
-//                   className="w-full justify-center"
-//                   onClick={handleDownloadBiodata}
-//                 >
-//                   <Download className="w-4 h-4 mr-2" />
-//                   Download Biodata
-//                 </Button>
-//               </div>
-//             </CardContent>
-//           </Card>
-//         </div>
-
-//         {/* Contact Form */}
-//         <div>
-//           <Card padding="lg" hover>
-//             <CardHeader>
-//               <CardTitle className="flex items-center">
-//                 <MessageCircle className="w-5 h-5 mr-2 text-primary-600" />
-//                 Send a Message
-//               </CardTitle>
-//             </CardHeader>
-//             <CardContent>
-//               <form onSubmit={handleSubmit} className="space-y-4">
-//                 <div>
-//                   <label
-//                     htmlFor="name"
-//                     className="block text-sm font-medium text-gray-700 mb-1"
-//                   >
-//                     Full Name *
-//                   </label>
-//                   <input
-//                     type="text"
-//                     id="name"
-//                     name="name"
-//                     required
-//                     value={formData.name}
-//                     onChange={handleInputChange}
-//                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-//                     placeholder="Your full name"
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label
-//                     htmlFor="email"
-//                     className="block text-sm font-medium text-gray-700 mb-1"
-//                   >
-//                     Email Address *
-//                   </label>
-//                   <input
-//                     type="email"
-//                     id="email"
-//                     name="email"
-//                     required
-//                     value={formData.email}
-//                     onChange={handleInputChange}
-//                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-//                     placeholder="your.email@example.com"
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label
-//                     htmlFor="phone"
-//                     className="block text-sm font-medium text-gray-700 mb-1"
-//                   >
-//                     Phone Number *
-//                   </label>
-//                   <input
-//                     type="tel"
-//                     id="phone"
-//                     name="phone"
-//                     required
-//                     value={formData.phone}
-//                     onChange={handleInputChange}
-//                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-//                     placeholder="+91 XXXXX XXXXX"
-//                   />
-//                 </div>
-
-//                 <div>
-//                   <label
-//                     htmlFor="purpose"
-//                     className="block text-sm font-medium text-gray-700 mb-1"
-//                   >
-//                     Purpose of Contact
-//                   </label>
-//                   <select
-//                     id="purpose"
-//                     name="purpose"
-//                     value={formData.purpose}
-//                     onChange={handleInputChange}
-//                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-//                   >
-//                     <option value="marriage">Marriage Proposal</option>
-//                     <option value="professional">Professional Inquiry</option>
-//                     <option value="business">Business Opportunity</option>
-//                     <option value="other">Other</option>
-//                   </select>
-//                 </div>
-
-//                 <div>
-//                   <label
-//                     htmlFor="message"
-//                     className="block text-sm font-medium text-gray-700 mb-1"
-//                   >
-//                     Message *
-//                   </label>
-//                   <textarea
-//                     id="message"
-//                     name="message"
-//                     required
-//                     rows={5}
-//                     value={formData.message}
-//                     onChange={handleInputChange}
-//                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
-//                     placeholder="Please share your message, family details, or any questions you may have..."
-//                   />
-//                 </div>
-
-//                 <Button
-//                   type="submit"
-//                   className="w-full justify-center"
-//                   size="lg"
-//                 >
-//                   <Send className="w-4 h-4 mr-2" />
-//                   Send Message
-//                 </Button>
-
-//                 <div className="text-center pt-4">
-//                   <p className="text-sm text-gray-600 flex items-center justify-center">
-//                     <Heart className="w-4 h-4 mr-1 text-red-500" />
-//                     All inquiries will be responded to within 24 hours
-//                   </p>
-//                 </div>
-//               </form>
-//             </CardContent>
-//           </Card>
-
-//           {/* WhatsApp Contact */}
-//           <Card padding="lg" hover className="mt-6 bg-green-50">
-//             <CardContent>
-//               <div className="text-center">
-//                 <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
-//                   <MessageCircle className="w-6 h-6 text-white" />
-//                 </div>
-//                 <h3 className="font-semibold text-gray-800 mb-2">
-//                   WhatsApp Contact
-//                 </h3>
-//                 <p className="text-sm text-gray-600 mb-4">
-//                   For immediate response, you can also contact via WhatsApp
-//                 </p>
-//                 <Button
-//                   variant="outline"
-//                   onClick={() =>
-//                     window.open(
-//                       `https://wa.me/${personalData.contacts[0].number.replace(
-//                         /\D/g,
-//                         ""
-//                       )}`
-//                     )
-//                   }
-//                   className="border-green-500 text-green-600 hover:bg-green-500 hover:text-white"
-//                 >
-//                   <MessageCircle className="w-4 h-4 mr-2" />
-//                   Message on WhatsApp
-//                 </Button>
-//               </div>
-//             </CardContent>
-//           </Card>
-//         </div>
-//       </div>
-//     </Section>
-//   );
-// };
-
 "use client";
 
 import { useState } from "react";
@@ -382,408 +5,287 @@ import {
   Phone,
   Mail,
   MapPin,
-  Clock,
-  Send,
   MessageCircle,
   Heart,
   Download,
+  Globe,
+  Clock,
 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Badge } from "../ui/Badge";
-import { openWhatsApp, whatsappMessages } from "../../utils/whatsapp";
 import { downloadPDFWithFeedback } from "../../utils/pdfDownload";
 
 export const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-    purpose: "marriage",
-  });
+  const handleWhatsAppClick = () => {
+    const message = `🙏 Namaste,
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const subject = `Marriage Proposal Interest - ${formData.name}`;
-    const body = `
-Name: ${formData.name}
-Email: ${formData.email}
-Phone: ${formData.phone}
-Purpose: ${formData.purpose}
+I am interested in Hiren Pithva's marriage proposal. Could you please share more details about the family and arrange a suitable meeting time?
 
-Message:
-${formData.message}
-    `;
-    window.open(
-      `mailto:hirenpithwa22@gmail.com?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(body)}`
-    );
-  };
+Looking forward to hearing from you.
 
-  const handleInputChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+Best regards`;
 
-  const handleWhatsAppClick = (messageType = "marriageInquiry") => {
-    openWhatsApp("9324643319", messageType);
+    const whatsappUrl = `https://wa.me/919324643319?text=${encodeURIComponent(
+      message
+    )}`;
+    window.open(whatsappUrl, "_blank");
   };
 
   const handleDownloadBiodata = () => {
-    downloadPDFWithFeedback("Hiren_Pithva_Biodata.pdf");
+    downloadPDFWithFeedback("Hiren-Bio.pdf");
   };
 
   const contacts = [
-    { type: "Primary", number: "+91 9324643319", whatsapp: true },
-    { type: "Secondary", number: "+91 9892215388", whatsapp: true },
-    { type: "Alternate", number: "+91 9987250990", whatsapp: false },
+    {
+      type: "Primary",
+      number: "+91 9324643319",
+      description: "Main contact number",
+    },
+    {
+      type: "Secondary",
+      number: "+91 9892215388",
+      description: "Alternative contact",
+    },
+    {
+      type: "Alternate",
+      number: "+91 9987250990",
+      description: "Family contact",
+    },
   ];
 
   return (
-    <section id="contact" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden"
+    >
+      {/* Background decorative elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-100 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse delay-500"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <p className="text-blue-600 font-medium mb-2 text-sm uppercase tracking-wide">
-            Get In Touch
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-blue-900 mb-4">
-            Contact Information
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center px-4 py-2 bg-blue-100 rounded-full mb-4">
+            <Globe className="w-4 h-4 text-blue-600 mr-2" />
+            <span className="text-blue-700 font-semibold text-sm">
+              Get In Touch
+            </span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent mb-6">
+            Let's Connect
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Feel free to reach out for marriage proposals or professional
-            opportunities
+          <p className="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
+            Ready to start a conversation? Whether it's about marriage proposals
+            or professional opportunities, I'm here to connect with you.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-6">
-            {/* Phone Numbers with WhatsApp */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-blue-700 mb-4 flex items-center">
-                <Phone className="w-5 h-5 mr-2" />
-                Phone Numbers
-              </h3>
-              <div className="space-y-4">
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+          {/* Contact Cards */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Phone Numbers Card */}
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8 hover:shadow-2xl transition-all duration-300">
+              <div className="flex items-center mb-6">
+                <div className="p-3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl text-white">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 ml-4">
+                  Phone Numbers
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {contacts.map((contact, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    className="group p-4 bg-gradient-to-br from-gray-50 to-white rounded-xl border border-gray-100 hover:shadow-lg transition-all duration-300 hover:scale-105"
                   >
-                    <div>
-                      <p className="font-medium text-gray-800">
+                    <div className="text-center">
+                      <Badge
+                        className={`mb-3 ${
+                          contact.type === "Primary"
+                            ? "bg-blue-100 text-blue-700"
+                            : contact.type === "Secondary"
+                            ? "bg-green-100 text-green-700"
+                            : "bg-purple-100 text-purple-700"
+                        }`}
+                      >
+                        {contact.type}
+                      </Badge>
+                      <p className="font-bold text-gray-800 text-lg mb-1">
                         {contact.number}
                       </p>
-                      <div className="flex items-center space-x-2 mt-1">
-                        <Badge variant="secondary" size="sm">
-                          {contact.type}
-                        </Badge>
-                        {contact.whatsapp && (
-                          <Badge
-                            className="bg-green-100 text-green-800"
-                            size="sm"
-                          >
-                            WhatsApp Available
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                    <div className="flex space-x-2">
+                      <p className="text-sm text-gray-500 mb-4">
+                        {contact.description}
+                      </p>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => window.open(`tel:${contact.number}`)}
+                        className="w-full border-blue-200 text-blue-600 hover:bg-blue-50 hover:border-blue-300 group-hover:shadow-md transition-all"
                       >
-                        Call
+                        <Phone className="w-4 h-4 mr-2" />
+                        Call Now
                       </Button>
-                      {contact.whatsapp && (
-                        <Button
-                          size="sm"
-                          onClick={() => handleWhatsAppClick("marriageInquiry")}
-                          className="bg-green-500 hover:bg-green-600"
-                        >
-                          <MessageCircle className="w-3 h-3 mr-1" />
-                          WhatsApp
-                        </Button>
-                      )}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Email & Location */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-blue-700 mb-4 flex items-center">
-                <Mail className="w-5 h-5 mr-2" />
-                Email & Location
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <Mail className="w-4 h-4 text-blue-600" />
-                    <span className="text-gray-800">
-                      hirenpithwa22@gmail.com
-                    </span>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      window.open("mailto:hirenpithwa22@gmail.com")
-                    }
-                  >
-                    Email
-                  </Button>
+            {/* Email & Location Card */}
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8 hover:shadow-2xl transition-all duration-300">
+              <div className="flex items-center mb-6">
+                <div className="p-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl text-white">
+                  <Mail className="w-6 h-6" />
                 </div>
-
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <MapPin className="w-4 h-4 text-blue-600" />
-                    <span className="text-gray-800">Mumbai, India</span>
-                  </div>
-                  <Badge className="bg-blue-100 text-blue-800">Current</Badge>
-                </div>
-
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <MapPin className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-800">
-                      Bhesan, Junagadh, Gujarat
-                    </span>
-                  </div>
-                  <Badge className="bg-green-100 text-green-800">Native</Badge>
-                </div>
+                <h3 className="text-2xl font-bold text-gray-800 ml-4">
+                  Email & Location
+                </h3>
               </div>
-            </div>
 
-            {/* Quick Actions */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-blue-700 mb-4">
-                Quick Actions
-              </h3>
-              <div className="space-y-3">
-                <Button
-                  className="w-full justify-center bg-blue-600 hover:bg-blue-700"
-                  onClick={() => window.open(`tel:+919324643319`)}
-                >
-                  <Phone className="w-4 h-4 mr-2" />
-                  Call Now
-                </Button>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="group p-4 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                  <div className="text-center">
+                    <Mail className="w-8 h-8 text-blue-500 mx-auto mb-3" />
+                    <p className="font-semibold text-gray-800 mb-2">
+                      Email Address
+                    </p>
+                    <p className="text-sm text-gray-600 mb-4 break-all">
+                      hirenpithwa22@gmail.com
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        window.open("mailto:hirenpithwa22@gmail.com")
+                      }
+                      className="w-full border-blue-200 text-blue-600 hover:bg-blue-50"
+                    >
+                      Send Email
+                    </Button>
+                  </div>
+                </div>
 
-                <Button
-                  variant="outline"
-                  className="w-full justify-center"
-                  onClick={() => window.open(`mailto:hirenpithwa22@gmail.com`)}
-                >
-                  <Mail className="w-4 h-4 mr-2" />
-                  Send Email
-                </Button>
+                <div className="group p-4 bg-gradient-to-br from-green-50 to-white rounded-xl border border-green-100 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                  <div className="text-center">
+                    <MapPin className="w-8 h-8 text-green-500 mx-auto mb-3" />
+                    <Badge className="bg-green-100 text-green-700 mb-2">
+                      Current
+                    </Badge>
+                    <p className="font-semibold text-gray-800 mb-2">Mumbai</p>
+                    <p className="text-sm text-gray-600">Maharashtra, India</p>
+                  </div>
+                </div>
 
-                <Button
-                  className="w-full justify-center bg-green-500 hover:bg-green-600"
-                  onClick={() => handleWhatsAppClick("marriageInquiry")}
-                >
-                  <MessageCircle className="w-4 h-4 mr-2" />
-                  WhatsApp Message
-                </Button>
-
-                <Button
-                  variant="outline"
-                  className="w-full justify-center border-purple-500 text-purple-600 hover:bg-purple-500 hover:text-white"
-                  onClick={handleDownloadBiodata}
-                >
-                  <Download className="w-4 h-4 mr-2" />
-                  Download Biodata PDF
-                </Button>
+                <div className="group p-4 bg-gradient-to-br from-amber-50 to-white rounded-xl border border-amber-100 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                  <div className="text-center">
+                    <MapPin className="w-8 h-8 text-amber-500 mx-auto mb-3" />
+                    <Badge className="bg-amber-100 text-amber-700 mb-2">
+                      Native
+                    </Badge>
+                    <p className="font-semibold text-gray-800 mb-2">
+                      Bhesan, Junagadh
+                    </p>
+                    <p className="text-sm text-gray-600">Gujarat, India</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Contact Form & WhatsApp Options */}
+          {/* Quick Actions Sidebar */}
           <div className="space-y-6">
-            {/* WhatsApp Message Options */}
-            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-green-700 mb-4 flex items-center">
-                <MessageCircle className="w-5 h-5 mr-2" />
-                WhatsApp Message Options
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8 hover:shadow-2xl transition-all duration-300">
+              <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+                Quick Actions
               </h3>
-              <div className="space-y-3">
-                <div className="bg-white rounded-lg p-4">
-                  <h4 className="font-medium text-gray-800 mb-2">
-                    Marriage Inquiry
-                  </h4>
-                  <p className="text-sm text-gray-600 mb-3">
-                    Pre-written message for marriage proposal discussion
-                  </p>
-                  <Button
-                    size="sm"
-                    onClick={() => handleWhatsAppClick("marriageInquiry")}
-                    className="bg-green-500 hover:bg-green-600 w-full"
-                  >
-                    Send Marriage Inquiry
-                  </Button>
-                </div>
 
-                <div className="bg-white rounded-lg p-4">
-                  <h4 className="font-medium text-gray-800 mb-2">
-                    Professional Inquiry
-                  </h4>
-                  <p className="text-sm text-gray-600 mb-3">
-                    For business or career-related discussions
-                  </p>
-                  <Button
-                    size="sm"
-                    onClick={() => handleWhatsAppClick("professionalInquiry")}
-                    className="bg-green-500 hover:bg-green-600 w-full"
-                  >
-                    Send Professional Inquiry
-                  </Button>
-                </div>
+              <div className="space-y-4">
+                <Button
+                  className="w-full justify-center bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl transition-all duration-300 py-3"
+                  onClick={() => window.open(`tel:+919324643319`)}
+                >
+                  <Phone className="w-5 h-5 mr-3" />
+                  Call Now
+                </Button>
 
-                <div className="bg-white rounded-lg p-4">
-                  <h4 className="font-medium text-gray-800 mb-2">
-                    General Contact
-                  </h4>
-                  <p className="text-sm text-gray-600 mb-3">
-                    For any other questions or discussions
-                  </p>
-                  <Button
-                    size="sm"
-                    onClick={() => handleWhatsAppClick("generalInquiry")}
-                    className="bg-green-500 hover:bg-green-600 w-full"
-                  >
-                    Send General Message
-                  </Button>
-                </div>
+                <Button
+                  className="w-full justify-center bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 py-3"
+                  onClick={handleWhatsAppClick}
+                >
+                  <MessageCircle className="w-5 h-5 mr-3" />
+                  WhatsApp
+                </Button>
+
+                <Button
+                  variant="outline"
+                  className="w-full justify-center border-2 border-purple-300 text-purple-600 hover:bg-gradient-to-r hover:from-purple-500 hover:to-purple-600 hover:text-white hover:border-purple-500 transition-all duration-300 py-3"
+                  onClick={() => window.open(`mailto:hirenpithwa22@gmail.com`)}
+                >
+                  <Mail className="w-5 h-5 mr-3" />
+                  Send Email
+                </Button>
+
+                <Button
+                  variant="outline"
+                  className="w-full justify-center border-2 border-pink-300 text-pink-600 hover:bg-gradient-to-r hover:from-pink-500 hover:to-pink-600 hover:text-white hover:border-pink-500 transition-all duration-300 py-3"
+                  onClick={handleDownloadBiodata}
+                >
+                  <Download className="w-5 h-5 mr-3" />
+                  Download Biodata
+                </Button>
               </div>
             </div>
 
-            {/* Contact Form */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-blue-700 mb-4 flex items-center">
-                <Send className="w-5 h-5 mr-2" />
-                Send a Message
-              </h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Your full name"
-                  />
+            {/* Response Time Card */}
+            <div className="bg-gradient-to-br from-rose-100 to-pink-100 rounded-2xl p-6 border border-rose-200">
+              <div className="text-center">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-rose-500 rounded-full mb-4">
+                  <Clock className="w-6 h-6 text-white" />
                 </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="your.email@example.com"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    required
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="+91 XXXXX XXXXX"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="purpose"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Purpose of Contact
-                  </label>
-                  <select
-                    id="purpose"
-                    name="purpose"
-                    value={formData.purpose}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  >
-                    <option value="marriage">Marriage Proposal</option>
-                    <option value="professional">Professional Inquiry</option>
-                    <option value="business">Business Opportunity</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                    placeholder="Please share your message, family details, or any questions you may have..."
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  className="w-full justify-center bg-blue-600 hover:bg-blue-700"
-                  size="lg"
-                >
-                  <Send className="w-4 h-4 mr-2" />
-                  Send Message
-                </Button>
-
-                <div className="text-center pt-4">
-                  <p className="text-sm text-gray-600 flex items-center justify-center">
-                    <Heart className="w-4 h-4 mr-1 text-red-500" />
-                    All inquiries will be responded to within 24 hours
-                  </p>
-                </div>
-              </form>
+                <h4 className="font-semibold text-rose-800 mb-2">
+                  Quick Response
+                </h4>
+                <p className="text-sm text-rose-700 flex items-center justify-center">
+                  <Heart className="w-4 h-4 mr-2 text-rose-500" />
+                  All inquiries answered within 24 hours
+                </p>
+              </div>
             </div>
+          </div>
+        </div>
+
+        {/* Bottom CTA Section */}
+        <div className="text-center bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 rounded-2xl p-8 text-white shadow-2xl">
+          <h3 className="text-2xl font-bold mb-4">
+            Ready to Start a Conversation?
+          </h3>
+          <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+            Whether you're interested in marriage proposals or exploring
+            professional opportunities, I'm just a call or message away. Let's
+            connect and see what wonderful possibilities await!
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 shadow-lg hover:shadow-xl transition-all duration-300"
+              onClick={() => window.open(`tel:+919324643319`)}
+            >
+              <Phone className="w-5 h-5 mr-2" />
+              Call Me Now
+            </Button>
+            <Button
+              variant="outline"
+              className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-semibold px-8 py-3 transition-all duration-300"
+              onClick={handleWhatsAppClick}
+            >
+              <MessageCircle className="w-5 h-5 mr-2" />
+              WhatsApp Me
+            </Button>
           </div>
         </div>
       </div>

@@ -8,7 +8,7 @@ import { HeroSection } from "./sections/HeroSection";
 import { AboutSection } from "./sections/AboutSection";
 import { FamilySection } from "./sections/FamilySection";
 import { ExperienceSection } from "./sections/ExperienceSection";
-import { PreferencesSection } from "./sections/PreferencesSection";
+// import { PreferencesSection } from "./sections/PreferencesSection";
 import { ContactSection } from "./sections/ContactSection";
 import { Button } from "./ui/Button";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
@@ -30,9 +30,10 @@ export default function Portfolio() {
       <main>
         <HeroSection />
         <AboutSection />
-        <FamilySection />
+
         <ExperienceSection />
-        <PreferencesSection />
+        <FamilySection />
+        {/* <PreferencesSection /> */}
         <ContactSection />
       </main>
 
