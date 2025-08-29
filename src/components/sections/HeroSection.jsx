@@ -5,10 +5,11 @@ import Image from "next/image";
 import { Button } from "../ui/Button";
 import { Badge } from "../ui/Badge";
 import { downloadPDFWithFeedback } from "../../utils/pdfDownload";
+import { personalData } from "../../data/personalData";
 
 export const HeroSection = () => {
   const handleDownloadBiodata = () => {
-    // Download the PDF file
+    // Try to download the PDF
     downloadPDFWithFeedback("Hiren_Pithva_Biodata.pdf");
   };
 

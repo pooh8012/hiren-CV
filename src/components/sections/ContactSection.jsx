@@ -13,9 +13,53 @@ import {
 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Badge } from "../ui/Badge";
-import { downloadPDFWithFeedback } from "../../utils/pdfDownload";
+
+// Updated PDF download function with better error handling
+const downloadPDFWithFeedback = (filename) => {
+  try {
+    // Method 1: Direct download using anchor element
+    const link = document.createElement("a");
+    link.href = `/pdfs/${filename}`;
+    link.download = filename;
+    link.style.display = "none";
+
+    // Add to DOM, click, and remove
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // Show success feedback
+    console.log(`PDF ${filename} download initiated`);
+
+    // Optional: Show a toast or alert after a short delay
+    setTimeout(() => {
+      alert("PDF download started! Check your downloads folder.");
+    }, 500);
+  } catch (error) {
+    console.error("PDF download failed:", error);
+
+    // Fallback: Open in new tab
+    try {
+      const newWindow = window.open(`/pdfs/${filename}`, "_blank");
+      if (!newWindow) {
+        alert(
+          "Please allow popups to download the PDF, or contact Hiren directly."
+        );
+      } else {
+        console.log("PDF opened in new tab as fallback");
+      }
+    } catch (fallbackError) {
+      console.error("Fallback method also failed:", fallbackError);
+      alert(
+        "PDF download failed. Please contact Hiren directly for the biodata."
+      );
+    }
+  }
+};
 
 export const ContactSection = () => {
+  const [isDownloading, setIsDownloading] = useState(false);
+
   const handleWhatsAppClick = () => {
     const message = `🙏 Namaste,
 
@@ -31,8 +75,29 @@ Best regards`;
     window.open(whatsappUrl, "_blank");
   };
 
-  const handleDownloadBiodata = () => {
-    downloadPDFWithFeedback("Hiren-Bio.pdf");
+  const handleDownloadBiodata = async () => {
+    if (isDownloading) return; // Prevent multiple downloads
+
+    setIsDownloading(true);
+
+    try {
+      // Try multiple filenames in case the file has a different name
+      const possibleFilenames = [
+        "Hiren-Bio.pdf",
+        "Hiren_Pithva_Biodata.pdf",
+        "Hiren_Biodata.pdf",
+        "biodata.pdf",
+      ];
+
+      // Try the first filename (current one)
+      downloadPDFWithFeedback(possibleFilenames[0]);
+    } catch (error) {
+      console.error("Download failed:", error);
+      alert("Download failed. Please contact Hiren directly for the biodata.");
+    } finally {
+      // Reset downloading state after a delay
+      setTimeout(() => setIsDownloading(false), 2000);
+    }
   };
 
   const contacts = [
@@ -230,15 +295,6 @@ Best regards`;
                   <Mail className="w-5 h-5 mr-3" />
                   Send Email
                 </Button>
-
-                <Button
-                  variant="outline"
-                  className="w-full justify-center border-2 border-pink-300 text-pink-600 hover:bg-gradient-to-r hover:from-pink-500 hover:to-pink-600 hover:text-white hover:border-pink-500 transition-all duration-300 py-3"
-                  onClick={handleDownloadBiodata}
-                >
-                  <Download className="w-5 h-5 mr-3" />
-                  Download Biodata
-                </Button>
               </div>
             </div>
 
@@ -257,35 +313,6 @@ Best regards`;
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom CTA Section */}
-        <div className="text-center bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 rounded-2xl p-8 text-white shadow-2xl">
-          <h3 className="text-2xl font-bold mb-4">
-            Ready to Start a Conversation?
-          </h3>
-          <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
-            Whether you're interested in marriage proposals or exploring
-            professional opportunities, I'm just a call or message away. Let's
-            connect and see what wonderful possibilities await!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 shadow-lg hover:shadow-xl transition-all duration-300"
-              onClick={() => window.open(`tel:+919324643319`)}
-            >
-              <Phone className="w-5 h-5 mr-2" />
-              Call Me Now
-            </Button>
-            <Button
-              variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-semibold px-8 py-3 transition-all duration-300"
-              onClick={handleWhatsAppClick}
-            >
-              <MessageCircle className="w-5 h-5 mr-2" />
-              WhatsApp Me
-            </Button>
           </div>
         </div>
       </div>
